@@ -11,31 +11,10 @@
     // Terjemahan (wedding-i18n.js). Fallback ke teks Indonesia bila file itu tidak dimuat.
     const t = (key, fallback) => (window.weddingI18n ? window.weddingI18n.t(key) : fallback);
 
-    // Sampul berlayer: pakai PNG per-aset bila SEMUA layer tersedia,
-    // jika tidak tetap memakai video sampul.
-    const coverScene = document.querySelector(".cover-scene");
-    const layerWrap = document.querySelector(".scene-layers");
-    if (coverScene && layerWrap) {
-        const layers = Array.from(layerWrap.querySelectorAll("img[data-layer]"));
-        const loaded = layers.map(img => new Promise(resolve => {
-            if (img.complete) return resolve(img.naturalWidth > 0);
-            img.addEventListener("load", () => resolve(true), { once: true });
-            img.addEventListener("error", () => resolve(false), { once: true });
-        }));
-        Promise.all(loaded).then(results => {
-            const layered = layers.length > 0 && results.every(Boolean);
-            if (layered) {
-                layerWrap.hidden = false;
-                coverScene.classList.add("is-layered");
-                const video = coverScene.querySelector(".scene-video");
-                if (video) { video.pause(); video.removeAttribute("autoplay"); }
-            } else {
-                layerWrap.remove();
-            }
-            window.__coverLayered = layered;
-            document.dispatchEvent(new CustomEvent("cover:ready", { detail: { layered } }));
-        });
-    }
+    // Sampul memakai video (layer PNG lama sudah tidak dipakai), jadi animasi
+    // sampul bisa langsung dimulai tanpa menunggu gambar apa pun.
+    window.__coverLayered = false;
+    document.dispatchEvent(new CustomEvent("cover:ready", { detail: { layered: false } }));
 
     // Mode video: sampul diam (freeze) di frame pertama amplop.
     // Saat amplop / tombol diklik, video melompat ke adegan amplop terbuka
@@ -49,6 +28,21 @@
         const freeze = () => { if (!opened) { coverVideo.pause(); coverVideo.currentTime = 0; } };
         if (coverVideo.readyState >= 1) freeze();
         else coverVideo.addEventListener("loadedmetadata", freeze, { once: true });
+
+        // Video (10 MB) tidak diunduh di awal (preload="none" + poster), supaya layar amplop
+        // cepat tampil. Setelah halaman selesai dimuat, video mulai diunduh di latar belakang
+        // agar siap saat amplop dibuka. Bila tamu membuka lebih cepat, undangan tetap terbuka
+        // tanpa adegan video.
+        const startVideo = () => {
+            if (coverVideo.preload === "auto" || opened) return;
+            coverVideo.preload = "auto";
+            coverVideo.load();
+        };
+        const whenIdle = () => ("requestIdleCallback" in window
+            ? window.requestIdleCallback(startVideo, { timeout: 2500 })
+            : window.setTimeout(startVideo, 800));
+        if (document.readyState === "complete") whenIdle();
+        else window.addEventListener("load", whenIdle, { once: true });
     }
 
     function afterCoverIntro(done) {
@@ -311,6 +305,18 @@
                 label.textContent = t("gift.copy", "Salin Nomor Rekening");
             }, 2200);
         });
+    });
+
+    // Menu (#beranda, #acara, ...) meluncur halus ke bagiannya. Dibuat lewat JS, bukan
+    // CSS `scroll-behavior: smooth`, karena CSS itu merusak hitungan posisi ScrollTrigger.
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.addEventListener("click", event => {
+        const link = event.target.closest && event.target.closest('a[href^="#"]');
+        if (!link || link.getAttribute("href").length < 2) return;
+        const target = document.getElementById(link.getAttribute("href").slice(1));
+        if (!target) return;
+        event.preventDefault();
+        target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
     });
 
     // Direct QR links can open the invitation and move to the QR area.

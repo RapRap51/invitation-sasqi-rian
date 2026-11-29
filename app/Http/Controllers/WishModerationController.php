@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Wish;
+use App\Support\Search;
 use Illuminate\Http\Request;
 
 /**
@@ -13,14 +14,10 @@ class WishModerationController extends Controller
 {
     public function index(Request $request)
     {
-        $search = trim((string) $request->query('q'));
+        $search = Search::normalize($request->query('q'));
 
-        $wishes = Wish::query()
+        $wishes = Search::apply(Wish::query(), ['name', 'message'], $search)
             ->with('guest')
-            ->when($search !== '', fn ($q) => $q->where(function ($q) use ($search) {
-                $q->where('name', 'like', "%{$search}%")
-                    ->orWhere('message', 'like', "%{$search}%");
-            }))
             ->latest()
             ->paginate(20)
             ->withQueryString();

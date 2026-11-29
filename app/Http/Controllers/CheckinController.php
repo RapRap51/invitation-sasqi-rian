@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\Search;
 use App\Models\Guest;
 use App\Models\Checkin;
 use Illuminate\Http\Request;
@@ -104,13 +105,10 @@ class CheckinController extends Controller
             ],
         ]);
 
-        $search = trim($request->search);
+        $search = Search::normalize($request->search);
 
-        // Cari di nama, no HP, atau kode undangan.
-        $guests = Guest::query()
-            ->where('name', 'like', '%' . $search . '%')
-            ->orWhere('phone', 'like', '%' . $search . '%')
-            ->orWhere('unique_code', 'like', '%' . $search . '%')
+        // Cari di nama, no HP, atau kode undangan (tanpa membedakan huruf besar/kecil).
+        $guests = Search::apply(Guest::query(), ['name', 'phone', 'unique_code'], $search)
             ->orderBy('name')
             ->limit(20)
             ->get();

@@ -21,7 +21,8 @@
     box-sizing: border-box;
 }
 html {
-    scroll-behavior: smooth;
+    /* Tanpa scroll-behavior: smooth — mengganggu hitungan posisi ScrollTrigger (panorama).
+       Menu (#beranda, #acara, ...) tetap meluncur halus lewat JS (wedding-invitation.js). */
     scroll-padding-top: 86px;
 }
 body.wedding-site {

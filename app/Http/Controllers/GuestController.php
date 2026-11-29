@@ -7,6 +7,7 @@ use App\Imports\GuestsImport;
 use App\Exports\GuestTemplateExport;
 use App\Models\Guest;
 use App\Models\WaTemplate;
+use App\Support\Search;
 use App\Support\WhatsApp;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
@@ -16,16 +17,11 @@ class GuestController extends Controller
     public function index(Request $request)
     {
         $filter = $request->query('wa');
-        $search = trim((string) $request->query('q'));
+        $search = Search::normalize($request->query('q'));
 
-        $guests = Guest::query()
+        $guests = Search::apply(Guest::query(), ['name', 'phone', 'unique_code'], $search)
             ->when($filter === 'sent', fn ($q) => $q->whereNotNull('wa_sent_at'))
             ->when($filter === 'unsent', fn ($q) => $q->whereNull('wa_sent_at'))
-            ->when($search !== '', fn ($q) => $q->where(function ($q) use ($search) {
-                $q->where('name', 'like', "%{$search}%")
-                    ->orWhere('phone', 'like', "%{$search}%")
-                    ->orWhere('unique_code', 'like', "%{$search}%");
-            }))
             ->latest()
             ->paginate(20)
             ->withQueryString();

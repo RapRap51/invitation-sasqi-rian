@@ -14,12 +14,18 @@
     @include('partials.favicon')
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=Great+Vibes&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,500;1,400;1,500&display=swap" rel="stylesheet">
     @php
         // Tambah ?v=<waktu ubah file> agar browser tamu selalu memuat CSS/JS terbaru
-        // (server menyimpan cache file statis selama 7 hari).
+        // (file berversi disimpan lama di cache browser, lihat public/.htaccess).
         $versioned = fn (string $path) => asset($path) . '?v=' . @filemtime(public_path($path));
+        $fontsUrl = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=Great+Vibes&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,500;1,400;1,500&display=swap';
     @endphp
+    {{-- Font dimuat tanpa menahan tampilan pertama (teks langsung tampil, lalu berganti ke font ini). --}}
+    <link rel="preload" as="style" href="{{ $fontsUrl }}">
+    <link rel="stylesheet" href="{{ $fontsUrl }}" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="{{ $fontsUrl }}"></noscript>
+    {{-- Gambar layar amplop diminta paling awal. --}}
+    <link rel="preload" as="image" href="{{ asset('img/cover/poster.webp') }}" fetchpriority="high">
     <link rel="stylesheet" href="{{ $versioned('css/wedding-invitation.css') }}">
 </head>
 <body class="wedding-site">
@@ -32,24 +38,13 @@
 
     {{-- COVER / ENVELOPE --}}
     <section id="cover" class="invitation-cover">
-        {{-- Adegan sampul: layer PNG per-aset (dianimasikan GSAP).
-             Jika salah satu PNG belum ada di public/img/cover/, otomatis memakai video. --}}
-        <div class="cover-backdrop" style="background-image:url('{{ asset('img/cover/poster.jpg') }}')" aria-hidden="true"></div>
+        {{-- Adegan sampul: video amplop (diam di frame pertama, diputar saat amplop dibuka). --}}
+        <div class="cover-backdrop" style="background-image:url('{{ asset('img/cover/poster.webp') }}')" aria-hidden="true"></div>
         <div class="cover-scene" aria-hidden="true">
             <div class="scene-stage">
-                <video class="scene-video" muted playsinline preload="auto" poster="{{ asset('img/cover/poster.jpg') }}">
+                <video class="scene-video" muted playsinline preload="none" poster="{{ asset('img/cover/poster.webp') }}">
                     <source src="{{ asset('video/cover.mp4') }}" type="video/mp4">
                 </video>
-                <div class="scene-layers" hidden>
-                    <img class="scene-layer layer-background" data-layer src="{{ asset('img/cover/background.png') }}" alt="">
-                    <img class="scene-layer layer-arch" data-layer src="{{ asset('img/cover/arch.png') }}" alt="">
-                    <img class="scene-layer layer-flowers-left" data-layer src="{{ asset('img/cover/flowers-left.png') }}" alt="">
-                    <img class="scene-layer layer-flowers-right" data-layer src="{{ asset('img/cover/flowers-right.png') }}" alt="">
-                    <img class="scene-layer layer-envelope" data-layer src="{{ asset('img/cover/envelope.png') }}" alt="">
-                    <img class="scene-layer layer-wisteria-left" data-layer src="{{ asset('img/cover/wisteria-left.png') }}" alt="">
-                    <img class="scene-layer layer-wisteria-right" data-layer src="{{ asset('img/cover/wisteria-right.png') }}" alt="">
-                    <img class="scene-layer layer-wisteria-top" data-layer src="{{ asset('img/cover/wisteria-top.png') }}" alt="">
-                </div>
                 <div class="scene-petals"></div>
             </div>
         </div>
@@ -59,7 +54,7 @@
                 <h1 class="cover-title cover-logo">
                     <picture>
                         <source srcset="{{ asset('img/brand/wedding-logo-glow.webp') }}" type="image/webp">
-                        <img src="{{ asset('img/brand/wedding-logo-glow.png') }}" alt="The wedding of Sasqia & Rian" width="1260" height="984">
+                        <img src="{{ asset('img/brand/wedding-logo-glow.png') }}" alt="The wedding of Sasqia & Rian" width="1000" height="781">
                     </picture>
                 </h1>
             </div>
@@ -113,13 +108,13 @@
         {{-- Hero: latar taman gazebo + cutout Sasqia & Rian berdansa di depannya --}}
         <section id="home" class="hero-section hero-scene">
             <div class="hero-bg" aria-hidden="true">
-                <img src="{{ asset('img/scenes/hero-garden.webp') }}" alt="" width="2000" height="1125" fetchpriority="high">
+                <img src="{{ asset('img/scenes/hero-garden.webp') }}" alt="" width="1600" height="900" decoding="async">
             </div>
             <div class="hero-copy">
                 <h1 class="hero-logo">
                     <picture>
                         <source srcset="{{ asset('img/brand/wedding-logo.webp') }}" type="image/webp">
-                        <img src="{{ asset('img/brand/wedding-logo.png') }}" alt="The wedding of Sasqia & Rian" width="1110" height="660">
+                        <img src="{{ asset('img/brand/wedding-logo.png') }}" alt="The wedding of Sasqia & Rian" width="900" height="535" decoding="async">
                     </picture>
                 </h1>
                 <p class="hero-subtitle" data-i18n="hero.subtitle">Kami mengundangmu ke hari bahagia kami.</p>
@@ -129,12 +124,12 @@
                 <!-- <a href="#event" class="text-link"><span data-i18n="hero.details">Lihat detail acara</span> <span>↓</span></a> -->
             </div>
             <div class="hero-couple">
-                <img src="{{ asset('img/scenes/hero-couple.webp') }}" alt="Ilustrasi Sasqia dan Rian berdansa di depan gazebo" data-i18n-alt="hero.alt" width="1123" height="1751">
+                <img src="{{ asset('img/scenes/hero-couple.webp') }}" alt="Ilustrasi Sasqia dan Rian berdansa di depan gazebo" data-i18n-alt="hero.alt" width="820" height="1279" decoding="async">
             </div>
         </section>
 
         <section class="quote-section scene-section section-shell">
-            <div class="scene-bg" aria-hidden="true"><img src="{{ asset('img/scenes/scene-wisteria.jpg') }}" alt=""></div>
+            <div class="scene-bg" aria-hidden="true"><img src="{{ asset('img/scenes/scene-wisteria.webp') }}" alt="" width="720" height="1280" loading="lazy" decoding="async"></div>
             <div class="scene-card reveal">
                 <div class="ornament-divider"><span>❦</span></div>
                 <p class="quote-verse" data-i18n="quote.verse">“Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya.”</p>
@@ -156,7 +151,7 @@
                 <div class="pan-backdrop" style="background-image:url('{{ asset('img/scenes/couple-panorama.webp') }}')" aria-hidden="true"></div>
                 <div class="pan-window">
                     <div class="pan-track">
-                        <img src="{{ asset('img/scenes/couple-panorama.webp') }}" alt="Ilustrasi Sasqia dan Rian berdansa di taman wisteria" data-i18n-alt="couple.alt" draggable="false">
+                        <img src="{{ asset('img/scenes/couple-panorama.webp') }}" alt="Ilustrasi Sasqia dan Rian berdansa di taman wisteria" data-i18n-alt="couple.alt" width="1317" height="1280" loading="lazy" decoding="async" draggable="false">
                     </div>
                     <div class="pan-dots" aria-hidden="true">
                         <span class="pan-dot pan-dot-bride">Sasqia</span>
@@ -187,7 +182,7 @@
         </section>
 
         <section id="event" class="event-section scene-section section-shell">
-            <div class="scene-bg" aria-hidden="true"><img src="{{ asset('img/scenes/scene-fountain.jpg') }}" alt=""></div>
+            <div class="scene-bg" aria-hidden="true"><img src="{{ asset('img/scenes/scene-fountain.webp') }}" alt="" width="720" height="1280" loading="lazy" decoding="async"></div>
             <article class="event-card reveal">
                 <p class="save-the-date"><span>Save</span> THE DATE</p>
                 <h3 data-i18n-html="event.title">Pernikahan Sasqia &amp; Rian</h3>
@@ -202,12 +197,12 @@
         <section id="gallery" class="gallery-stage" aria-label="Galeri" data-i18n-aria="nav.gallery">
             {{-- Kolase foto: hitam-putih & samar di belakang sampul, berwarna & bisa digeser setelah "Buka Galeri". --}}
             <div class="gallery-collage" id="galleryCollage" tabindex="-1" aria-label="Galeri foto, geser ke kanan atau kiri" data-i18n-aria="gallery.trackAria">
-                <figure class="collage-item"><img src="{{ asset('img/gallery/photo-6.jpg') }}" alt="Rian memeluk Sasqia dari belakang" data-i18n-alt="gallery.alt6" loading="lazy" draggable="false"></figure>
-                <figure class="collage-item"><img src="{{ asset('img/gallery/photo-1.jpg') }}" alt="Sasqia dan Rian menunjukkan cincin" data-i18n-alt="gallery.alt1" loading="lazy" draggable="false"></figure>
-                <figure class="collage-item"><img src="{{ asset('img/gallery/photo-2.jpg') }}" alt="Sasqia dan Rian di depan dekorasi bunga" data-i18n-alt="gallery.alt2" loading="lazy" draggable="false"></figure>
-                <figure class="collage-item"><img src="{{ asset('img/gallery/photo-3.jpg') }}" alt="Rian menyampaikan sambutan" data-i18n-alt="gallery.alt3" loading="lazy" draggable="false"></figure>
-                <figure class="collage-item"><img src="{{ asset('img/gallery/photo-4.jpg') }}" alt="Sasqia dan Rian tertawa bersama" data-i18n-alt="gallery.alt4" loading="lazy" draggable="false"></figure>
-                <figure class="collage-item"><img src="{{ asset('img/gallery/photo-5.jpg') }}" alt="Sasqia dan Rian duduk berdampingan" data-i18n-alt="gallery.alt5" loading="lazy" draggable="false"></figure>
+                <figure class="collage-item"><img src="{{ asset('img/gallery/photo-6.webp') }}" alt="Rian memeluk Sasqia dari belakang" data-i18n-alt="gallery.alt6" width="1280" height="854" loading="lazy" decoding="async" draggable="false"></figure>
+                <figure class="collage-item"><img src="{{ asset('img/gallery/photo-1.webp') }}" alt="Sasqia dan Rian menunjukkan cincin" data-i18n-alt="gallery.alt1" width="854" height="1280" loading="lazy" decoding="async" draggable="false"></figure>
+                <figure class="collage-item"><img src="{{ asset('img/gallery/photo-2.webp') }}" alt="Sasqia dan Rian di depan dekorasi bunga" data-i18n-alt="gallery.alt2" width="1280" height="960" loading="lazy" decoding="async" draggable="false"></figure>
+                <figure class="collage-item"><img src="{{ asset('img/gallery/photo-3.webp') }}" alt="Rian menyampaikan sambutan" data-i18n-alt="gallery.alt3" width="854" height="1280" loading="lazy" decoding="async" draggable="false"></figure>
+                <figure class="collage-item"><img src="{{ asset('img/gallery/photo-4.webp') }}" alt="Sasqia dan Rian tertawa bersama" data-i18n-alt="gallery.alt4" width="1280" height="854" loading="lazy" decoding="async" draggable="false"></figure>
+                <figure class="collage-item"><img src="{{ asset('img/gallery/photo-5.webp') }}" alt="Sasqia dan Rian duduk berdampingan" data-i18n-alt="gallery.alt5" width="854" height="1280" loading="lazy" decoding="async" draggable="false"></figure>
             </div>
 
             <div class="gallery-cover">
@@ -217,8 +212,8 @@
                 </div>
                 <div class="gallery-frame">
                     {{-- Foto dipotong oval di belakang, bingkai emas + bunga di depannya --}}
-                    <div class="gallery-frame-photo"><img src="{{ asset('img/gallery/photo-1.jpg') }}" alt="" loading="lazy"></div>
-                    <img class="gallery-frame-border" src="{{ asset('img/brand/gallery-frame.webp') }}" alt="" width="1317" height="1280" loading="lazy">
+                    <div class="gallery-frame-photo"><img src="{{ asset('img/gallery/photo-1.webp') }}" alt="" width="854" height="1280" loading="lazy" decoding="async"></div>
+                    <img class="gallery-frame-border" src="{{ asset('img/brand/gallery-frame.webp') }}" alt="" width="860" height="836" loading="lazy">
                 </div>
                 <button type="button" class="button button-primary gallery-open" aria-controls="galleryCollage" aria-expanded="false" data-i18n="gallery.open">Buka Galeri</button>
             </div>

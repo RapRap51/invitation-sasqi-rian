@@ -17,7 +17,6 @@
     gsap.config({ nullTargetWarn: false });
     document.documentElement.classList.add("gsap-ready");
     window.__weddingGsap = true;
-
     const $ = (selector, scope = document) => scope.querySelector(selector);
     const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
     const EASE = "power3.out";
@@ -309,8 +308,8 @@
                 const span = Math.abs(focusX(GROOM_X) - focusX(BRIDE_X)) || 1;
                 return ((st.end - st.start) * PAN_SHARE * SWIPE_SENSITIVITY) / span;
             };
-            // Posisi tujuan disimpan sendiri: halaman memakai scroll-behavior smooth,
-            // jadi window.scrollY belum berubah saat gerakan berikutnya datang.
+            // Posisi tujuan disimpan sendiri supaya geseran beruntun tetap mulus
+            // (gerakan berikutnya bisa datang sebelum window.scrollY diperbarui).
             let panTarget = null, panTargetAt = 0;
             const nudge = dx => {
                 // dx > 0: jari/mouse ke kanan → kembali ke mempelai wanita (scroll naik)
@@ -478,9 +477,14 @@
         });
 
         // Hitung ulang posisi ScrollTrigger setelah gambar/font termuat.
+        // Gambar yang punya atribut width & height sudah memesan tempat, jadi tidak
+        // menggeser tata letak saat termuat (termasuk gambar lazy) — tidak perlu hitung ulang.
         window.addEventListener("load", () => ScrollTrigger.refresh());
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
-        $$("img").forEach(img => { if (!img.complete) img.addEventListener("load", () => ScrollTrigger.refresh(), { once: true }); });
+        $$("img").forEach(img => {
+            const sized = img.hasAttribute("width") && img.hasAttribute("height");
+            if (!img.complete && !sized) img.addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
+        });
         ScrollTrigger.refresh();
     }
 

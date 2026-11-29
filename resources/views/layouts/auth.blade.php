@@ -16,7 +16,7 @@
 
     <link
         rel="stylesheet"
-        href="{{ asset('css/wedding.css') }}"
+        href="{{ asset('css/wedding.css') }}?v={{ @filemtime(public_path('css/wedding.css')) }}"
     >
 
     <link
