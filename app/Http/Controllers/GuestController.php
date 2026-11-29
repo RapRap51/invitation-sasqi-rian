@@ -22,6 +22,7 @@ class GuestController extends Controller
         $guests = Search::apply(Guest::query(), ['name', 'phone', 'unique_code'], $search)
             ->when($filter === 'sent', fn ($q) => $q->whereNotNull('wa_sent_at'))
             ->when($filter === 'unsent', fn ($q) => $q->whereNull('wa_sent_at'))
+            ->with('rsvp')
             ->latest()
             ->paginate(20)
             ->withQueryString();
@@ -40,7 +41,9 @@ class GuestController extends Controller
             'sent' => Guest::whereNotNull('wa_sent_at')->count(),
         ];
 
-        return view('admin.guests.index', compact('guests', 'templates', 'messages', 'filter', 'search', 'waCounts'));
+        $people = Guest::peopleTotals();
+
+        return view('admin.guests.index', compact('guests', 'templates', 'messages', 'filter', 'search', 'waCounts', 'people'));
     }
 
     /**

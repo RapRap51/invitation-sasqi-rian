@@ -36,9 +36,12 @@ class DashboardController extends Controller
 
         $waSent = Guest::whereNotNull('wa_sent_at')->count();
 
+        $people = Guest::peopleTotals();
+
         return view(
             'admin.dashboard',
             compact(
+                'people',
                 'waSent',
                 'totalGuests',
                 'confirmed',

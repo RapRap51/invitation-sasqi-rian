@@ -42,6 +42,25 @@
 </div>
 
 
+{{-- Ringkasan jumlah orang: sesuai undangan vs yang menyatakan hadir lewat RSVP --}}
+<div class="people-summary">
+    <div class="people-chip" data-people-invited="{{ $people['invited'] }}">
+        <span>Orang diundang</span>
+        <strong>{{ $people['invited'] }}</strong>
+    </div>
+    <div class="people-chip people-chip-rsvp" data-people-rsvp="{{ $people['rsvp'] }}">
+        <span>Orang hadir (RSVP)</span>
+        <strong>{{ $people['rsvp'] }}</strong>
+    </div>
+    @if ($people['extra'] > 0)
+        <div class="people-chip people-chip-extra">
+            <span>Tambahan di luar undangan</span>
+            <strong>+{{ $people['extra'] }}</strong>
+        </div>
+    @endif
+</div>
+
+
 {{-- Panel kirim undangan via WhatsApp --}}
 <div class="admin-card wa-panel" id="waPanel" data-csrf="{{ csrf_token() }}">
 
@@ -210,6 +229,10 @@
 
                         <td>
                             {{ $guest->invitation_count }}
+                            @if ($guest->rsvp && $guest->rsvp->attendance === 'Hadir')
+                                <small class="rsvp-count {{ $guest->rsvp->quantity > $guest->invitation_count ? 'is-extra' : '' }}"
+                                    title="Jumlah yang dipilih tamu saat RSVP">RSVP {{ $guest->rsvp->quantity }} orang</small>
+                            @endif
                         </td>
 
                         <td>

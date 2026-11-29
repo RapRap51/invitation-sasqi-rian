@@ -264,8 +264,12 @@
                 <div id="jumlahwrapper">
                     <label for="jumlah" data-i18n="rsvp.count">Jumlah tamu yang hadir</label>
                     <select name="jumlah" id="jumlah" required>
-                        @for ($i = 1; $i <= $guest->invitation_count; $i++)
-                            <option value="{{ $i }}" data-i18n="rsvp.people" data-n="{{ $i }}">{{ $i }} orang</option>
+                        @php
+                            // Bawaan: jawaban RSVP sebelumnya, atau jumlah sesuai undangan.
+                            $selectedCount = (int) (optional($guest->rsvp)->quantity ?: $guest->invitation_count);
+                        @endphp
+                        @for ($i = 1; $i <= $guest->maxAttendees(); $i++)
+                            <option value="{{ $i }}" data-i18n="rsvp.people" data-n="{{ $i }}" @selected($i === $selectedCount)>{{ $i }} orang</option>
                         @endfor
                     </select>
                 </div>

@@ -31,7 +31,7 @@ class RsvpController extends Controller
                 'required',
                 'integer',
                 'min:1',
-                'max:' . $guest->invitation_count,
+                'max:' . $guest->maxAttendees(),
             ],
         ]);
 

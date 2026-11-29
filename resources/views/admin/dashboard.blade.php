@@ -40,11 +40,37 @@
 
         <div>
             <div class="admin-stat-label">
-                Total Orang
+                Orang Diundang
             </div>
 
             <div class="admin-stat-number">
                 {{ $totalPeople }}
+            </div>
+
+            <div class="admin-stat-note">Sesuai daftar tamu</div>
+        </div>
+    </div>
+
+
+    {{-- Jumlah orang yang benar-benar dipilih tamu di form RSVP (boleh lebih dari undangan). --}}
+    <div class="admin-stat-card admin-stat-success">
+        <div class="admin-stat-icon">🙋</div>
+
+        <div>
+            <div class="admin-stat-label">
+                Orang Hadir (RSVP)
+            </div>
+
+            <div class="admin-stat-number">
+                {{ $people['rsvp'] }}
+            </div>
+
+            <div class="admin-stat-note">
+                @if ($people['extra'] > 0)
+                    +{{ $people['extra'] }} di luar undangan
+                @else
+                    Dari {{ $confirmed }} tamu yang konfirmasi
+                @endif
             </div>
         </div>
     </div>
@@ -55,7 +81,7 @@
 
         <div>
             <div class="admin-stat-label">
-                RSVP Hadir
+                Tamu RSVP Hadir
             </div>
 
             <div class="admin-stat-number">

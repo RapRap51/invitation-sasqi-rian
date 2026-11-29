@@ -884,3 +884,55 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* ---------- Jumlah orang: undangan vs RSVP ---------- */
+.admin-stat-note {
+    margin-top: 2px;
+    font-size: 12px;
+    color: #8a8a8a;
+}
+
+.people-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.people-chip {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 10px 16px;
+    border: 1px solid #ece4da;
+    border-radius: 12px;
+    background: #fff;
+    font-size: 13px;
+    color: #666;
+}
+
+.people-chip strong {
+    font-size: 20px;
+    color: #333;
+}
+
+.people-chip-rsvp strong {
+    color: #2f7a4f;
+}
+
+.people-chip-extra strong {
+    color: #a05a00;
+}
+
+.rsvp-count {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    color: #2f7a4f;
+    white-space: nowrap;
+}
+
+.rsvp-count.is-extra {
+    color: #a05a00;
+    font-weight: 600;
+}
