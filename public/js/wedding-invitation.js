@@ -199,7 +199,7 @@
         if (openBtn) openBtn.addEventListener("click", () => setOpen(true));
         if (closeBtn) closeBtn.addEventListener("click", () => setOpen(false));
         document.addEventListener("keydown", event => {
-            if (event.key === "Escape" && galleryStage.classList.contains("is-open")) setOpen(false);
+            if (event.key === "Escape" && galleryStage.classList.contains("is-open") && !document.body.classList.contains("photo-viewer-open")) setOpen(false);
         });
         // Petunjuk "Geser" hilang setelah tamu mulai menggeser.
         galleryCollage.addEventListener("scroll", () => {
@@ -219,6 +219,66 @@
             if (event.key === "ArrowRight") { event.preventDefault(); galleryCollage.scrollBy({ left: step, behavior: "smooth" }); }
             if (event.key === "ArrowLeft") { event.preventDefault(); galleryCollage.scrollBy({ left: -step, behavior: "smooth" }); }
         });
+
+        // Ketuk foto → tampilkan file aslinya layar penuh, dengan tombol "Kembali".
+        // Tombol kembali bawaan HP juga menutup foto (lewat riwayat browser), bukan keluar dari undangan.
+        const viewer = document.getElementById("photoViewer");
+        const photos = Array.from(galleryCollage.querySelectorAll("img[data-full]"));
+        if (viewer && photos.length) {
+            const viewerImg = viewer.querySelector(".photo-viewer-img");
+            const counter = viewer.querySelector(".photo-viewer-count");
+            const backBtn = viewer.querySelector(".photo-viewer-back");
+            let current = 0;
+            let lastFocus = null;
+
+            const show = index => {
+                current = (index + photos.length) % photos.length;
+                const photo = photos[current];
+                viewerImg.src = photo.dataset.full;
+                viewerImg.alt = photo.alt;
+                counter.textContent = `${current + 1} / ${photos.length}`;
+            };
+            const isShown = () => !viewer.hidden;
+            const hide = () => {
+                viewer.hidden = true;
+                document.body.classList.remove("photo-viewer-open");
+                if (lastFocus) lastFocus.focus({ preventScroll: true });
+            };
+            const open = index => {
+                lastFocus = document.activeElement;
+                show(index);
+                viewer.hidden = false;
+                document.body.classList.add("photo-viewer-open");
+                history.pushState({ photoViewer: true }, "");
+                backBtn.focus({ preventScroll: true });
+            };
+            // Semua jalan menutup lewat history.back() supaya riwayat tetap rapi.
+            const close = () => { if (isShown()) history.back(); };
+            window.addEventListener("popstate", () => { if (isShown()) hide(); });
+
+            photos.forEach((photo, index) => photo.addEventListener("click", () => {
+                if (galleryStage.classList.contains("is-open")) open(index);
+            }));
+            backBtn.addEventListener("click", close);
+            viewer.querySelector(".is-prev").addEventListener("click", () => show(current - 1));
+            viewer.querySelector(".is-next").addEventListener("click", () => show(current + 1));
+            viewer.addEventListener("click", event => { if (event.target === viewer) close(); });
+            document.addEventListener("keydown", event => {
+                if (!isShown()) return;
+                if (event.key === "Escape") { event.preventDefault(); close(); }
+                if (event.key === "ArrowRight") show(current + 1);
+                if (event.key === "ArrowLeft") show(current - 1);
+            });
+            // Geser kiri/kanan di HP untuk ganti foto.
+            let touchX = null;
+            viewer.addEventListener("touchstart", event => { touchX = event.touches[0].clientX; }, { passive: true });
+            viewer.addEventListener("touchend", event => {
+                if (touchX === null) return;
+                const dx = event.changedTouches[0].clientX - touchX;
+                touchX = null;
+                if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+            });
+        }
     }
 
     // Load more guest wishes

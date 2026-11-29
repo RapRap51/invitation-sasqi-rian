@@ -1456,3 +1456,53 @@ button,
         min-height: 42px;
     }
 }
+
+/* Tombol lihat password di halaman login */
+.password-field {
+    position: relative;
+}
+
+.password-field .admin-input {
+    padding-right: 50px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #9a8a76;
+    cursor: pointer;
+    transform: translateY(-50%);
+}
+
+.password-toggle:hover {
+    color: #6b5a45;
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid #c8a97e;
+    outline-offset: -2px;
+}
+
+.password-toggle .icon-hide,
+.password-toggle[aria-pressed="true"] .icon-show {
+    display: none;
+}
+
+.password-toggle[aria-pressed="true"] .icon-hide {
+    display: block;
+}
+
+/* sembunyikan tombol "lihat password" bawaan Edge agar tidak dobel */
+.password-field input::-ms-reveal {
+    display: none;
+}

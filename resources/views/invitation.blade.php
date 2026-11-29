@@ -197,12 +197,12 @@
         <section id="gallery" class="gallery-stage" aria-label="Galeri" data-i18n-aria="nav.gallery">
             {{-- Kolase foto: hitam-putih & samar di belakang sampul, berwarna & bisa digeser setelah "Buka Galeri". --}}
             <div class="gallery-collage" id="galleryCollage" tabindex="-1" aria-label="Galeri foto, geser ke kanan atau kiri" data-i18n-aria="gallery.trackAria">
-                <figure class="collage-item"><img src="{{ asset('img/gallery/photo-6.webp') }}" alt="Rian memeluk Sasqia dari belakang" data-i18n-alt="gallery.alt6" width="1280" height="854" loading="lazy" decoding="async" draggable="false"></figure>
-                <figure class="collage-item"><img src="{{ asset('img/gallery/photo-1.webp') }}" alt="Sasqia dan Rian menunjukkan cincin" data-i18n-alt="gallery.alt1" width="854" height="1280" loading="lazy" decoding="async" draggable="false"></figure>
-                <figure class="collage-item"><img src="{{ asset('img/gallery/photo-2.webp') }}" alt="Sasqia dan Rian di depan dekorasi bunga" data-i18n-alt="gallery.alt2" width="1280" height="960" loading="lazy" decoding="async" draggable="false"></figure>
-                <figure class="collage-item"><img src="{{ asset('img/gallery/photo-3.webp') }}" alt="Rian menyampaikan sambutan" data-i18n-alt="gallery.alt3" width="854" height="1280" loading="lazy" decoding="async" draggable="false"></figure>
-                <figure class="collage-item"><img src="{{ asset('img/gallery/photo-4.webp') }}" alt="Sasqia dan Rian tertawa bersama" data-i18n-alt="gallery.alt4" width="1280" height="854" loading="lazy" decoding="async" draggable="false"></figure>
-                <figure class="collage-item"><img src="{{ asset('img/gallery/photo-5.webp') }}" alt="Sasqia dan Rian duduk berdampingan" data-i18n-alt="gallery.alt5" width="854" height="1280" loading="lazy" decoding="async" draggable="false"></figure>
+                <figure class="collage-item"><img src="{{ asset('img/gallery/photo-6.webp') }}" data-full="{{ asset('img/gallery/photo-6.jpg') }}" alt="Rian memeluk Sasqia dari belakang" data-i18n-alt="gallery.alt6" width="1280" height="854" loading="lazy" decoding="async" draggable="false"></figure>
+                <figure class="collage-item"><img src="{{ asset('img/gallery/photo-1.webp') }}" data-full="{{ asset('img/gallery/photo-1.jpg') }}" alt="Sasqia dan Rian menunjukkan cincin" data-i18n-alt="gallery.alt1" width="854" height="1280" loading="lazy" decoding="async" draggable="false"></figure>
+                <figure class="collage-item"><img src="{{ asset('img/gallery/photo-2.webp') }}" data-full="{{ asset('img/gallery/photo-2.jpg') }}" alt="Sasqia dan Rian di depan dekorasi bunga" data-i18n-alt="gallery.alt2" width="1280" height="960" loading="lazy" decoding="async" draggable="false"></figure>
+                <figure class="collage-item"><img src="{{ asset('img/gallery/photo-3.webp') }}" data-full="{{ asset('img/gallery/photo-3.jpg') }}" alt="Rian menyampaikan sambutan" data-i18n-alt="gallery.alt3" width="854" height="1280" loading="lazy" decoding="async" draggable="false"></figure>
+                <figure class="collage-item"><img src="{{ asset('img/gallery/photo-4.webp') }}" data-full="{{ asset('img/gallery/photo-4.jpg') }}" alt="Sasqia dan Rian tertawa bersama" data-i18n-alt="gallery.alt4" width="1280" height="854" loading="lazy" decoding="async" draggable="false"></figure>
+                <figure class="collage-item"><img src="{{ asset('img/gallery/photo-5.webp') }}" data-full="{{ asset('img/gallery/photo-5.jpg') }}" alt="Sasqia dan Rian duduk berdampingan" data-i18n-alt="gallery.alt5" width="854" height="1280" loading="lazy" decoding="async" draggable="false"></figure>
             </div>
 
             <div class="gallery-cover">
@@ -349,6 +349,15 @@
         <a href="#gallery"><span>▧</span><small data-i18n="nav.gallery">Galeri</small></a>
         <a href="#rsvp"><span>✓</span><small>RSVP</small></a>
     </nav>
+
+    {{-- Penampil foto ukuran asli: muncul saat foto di galeri diketuk --}}
+    <div class="photo-viewer" id="photoViewer" role="dialog" aria-modal="true" aria-label="Foto ukuran asli" data-i18n-aria="gallery.viewerAria" hidden>
+        <button type="button" class="photo-viewer-back" data-i18n="gallery.back">‹ Kembali</button>
+        <span class="photo-viewer-count" aria-live="polite"></span>
+        <img class="photo-viewer-img" src="" alt="">
+        <button type="button" class="photo-viewer-nav is-prev" aria-label="Foto sebelumnya" data-i18n-aria="gallery.prev">‹</button>
+        <button type="button" class="photo-viewer-nav is-next" aria-label="Foto berikutnya" data-i18n-aria="gallery.next">›</button>
+    </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
