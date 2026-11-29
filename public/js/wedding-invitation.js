@@ -112,7 +112,7 @@
     }
 
     // Countdown: tanggal acara yang sudah digunakan pada project.
-    const weddingDate = new Date("2027-01-23T10:00:00+07:00").getTime();
+    const weddingDate = new Date("2027-01-23T11:00:00+07:00").getTime();
     const countdownIds = ["days", "hours", "minutes", "seconds"];
     function updateCountdown() {
         const distance = weddingDate - Date.now();
