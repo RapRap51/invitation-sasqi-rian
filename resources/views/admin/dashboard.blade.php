@@ -112,6 +112,26 @@
 </div>
 
 
+{{-- Pemantauan kirim undangan WhatsApp --}}
+@php($waPercent = $totalGuests ? round($waSent / $totalGuests * 100) : 0)
+<div class="admin-card wa-dashboard">
+    <div class="wa-dashboard-head">
+        <div>
+            <div class="admin-stat-label">Undangan WA Terkirim</div>
+            <div class="admin-stat-number">{{ $waSent }} / {{ $totalGuests }}</div>
+        </div>
+        <div class="wa-dashboard-percent">{{ $waPercent }}%</div>
+    </div>
+    <div class="wa-progress-bar" aria-hidden="true"><span style="width: {{ $waPercent }}%"></span></div>
+    @if (auth()->user()->role === 'admin')
+        <div class="wa-dashboard-links">
+            <a href="{{ route('admin.guests.index', ['wa' => 'unsent']) }}">Lihat {{ $totalGuests - $waSent }} tamu yang belum dikirimi →</a>
+            <a href="{{ route('admin.wa-templates.index') }}">Template WA</a>
+        </div>
+    @endif
+</div>
+
+
 <h2 class="admin-section-title">
     Menu Panitia
 </h2>
@@ -219,6 +239,31 @@
 
                 <p>
                     Kelola data undangan.
+                </p>
+
+            </div>
+
+        </a>
+
+
+        {{-- KELOLA UCAPAN: HANYA ADMIN --}}
+        <a
+            href="{{ route('admin.wishes.index') }}"
+            class="admin-menu-card admin-menu-purple"
+        >
+
+            <div class="admin-menu-icon">
+                💬
+            </div>
+
+            <div>
+
+                <h3>
+                    Ucapan
+                </h3>
+
+                <p>
+                    Lihat dan hapus ucapan yang tidak pantas.
                 </p>
 
             </div>

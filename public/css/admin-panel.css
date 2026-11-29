@@ -1,0 +1,886 @@
+/* =========================================================
+   ADMIN — fitur tambahan panel: kirim WhatsApp, live search, kelola ucapan
+   Daftar Tamu (panel kirim, filter, live search), Dashboard, Template WA.
+========================================================= */
+
+/* wedding.css memberi semua <button> margin-top: 15px (untuk halaman undangan).
+   Di panel admin ini tombol harus sejajar dengan link di sebelahnya. */
+.wa-panel button,
+.wa-filter button,
+.admin-table-actions button,
+.wa-chips button,
+.wa-template-card button {
+    margin: 0;
+}
+
+/* ---------- Panel kirim ---------- */
+.wa-panel {
+    padding: 20px 22px;
+    margin-bottom: 16px;
+}
+
+.wa-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.wa-panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.wa-progress-text {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    color: #555;
+    font-size: 13px;
+}
+
+.wa-progress-text strong {
+    color: #333;
+}
+
+.wa-progress-bar {
+    height: 8px;
+    border-radius: 99px;
+    background: #f1ebe3;
+    overflow: hidden;
+}
+
+.wa-progress-bar span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #25d366, #128c7e);
+    transition: width 0.4s ease;
+}
+
+.wa-template-link {
+    flex-shrink: 0;
+    color: #a17d4d;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.wa-template-link:hover {
+    text-decoration: underline;
+}
+
+/* Tiga kontrol sejajar: label di atas, kotak setinggi 44px. */
+.wa-controls {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) minmax(280px, 1.4fr) minmax(200px, 1fr);
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.wa-control {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.wa-control .admin-label {
+    margin: 0;
+}
+
+.wa-control .admin-select {
+    height: 44px;
+    padding: 0 12px;
+}
+
+.wa-segment {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 44px;
+    padding: 3px;
+    border: 1px solid #e3ddd5;
+    border-radius: 12px;
+    background: #faf7f3;
+}
+
+.wa-segment-btn {
+    height: 100%;
+    padding: 0 10px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: #777;
+    font: 500 13px "Poppins", sans-serif;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.wa-segment-btn.is-active {
+    background: #fff;
+    color: #128c7e;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.wa-queue-btn {
+    width: 100%;
+    height: 44px;
+    padding: 0 14px;
+    background: linear-gradient(135deg, #25d366, #128c7e);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.wa-queue-btn:disabled {
+    background: #e6e1da;
+    color: #9a948c;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.wa-note {
+    margin: 14px 0 0;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.wa-empty {
+    margin: 14px 0 0;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #fff4d9;
+    color: #89691f;
+    font-size: 13px;
+}
+
+.wa-empty a {
+    color: inherit;
+    font-weight: 600;
+}
+
+/* ---------- Filter & live search ---------- */
+.wa-filter {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.wa-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.wa-tab {
+    display: inline-flex;
+    align-items: center;
+    height: 38px;
+    padding: 0 14px;
+    border: 1px solid #e4d5c1;
+    border-radius: 99px;
+    background: #fff;
+    color: #8a7658;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.wa-tab.is-active {
+    border-color: #b08a5b;
+    background: #b08a5b;
+    color: #fff;
+}
+
+.wa-search {
+    position: relative;
+    flex: 0 1 340px;
+}
+
+.wa-search .admin-input {
+    height: 42px;
+    padding: 0 38px;
+}
+
+.wa-search-icon {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-52%);
+    color: #b5a58f;
+    font-size: 18px;
+    pointer-events: none;
+}
+
+.wa-search-spinner {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    margin-top: -8px;
+    border: 2px solid #eadbc5;
+    border-top-color: #b08a5b;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+}
+
+.wa-filter.is-loading .wa-search-spinner {
+    opacity: 1;
+    animation: wa-spin 0.7s linear infinite;
+}
+
+#guestResults {
+    transition: opacity 0.15s;
+}
+
+#guestResults.is-loading {
+    opacity: 0.55;
+}
+
+@keyframes wa-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ---------- Tabel ---------- */
+.wa-col-select {
+    width: 40px;
+}
+
+.wa-col-select input,
+.wa-status input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: #128c7e;
+    cursor: pointer;
+}
+
+.wa-status {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: #89691f;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.wa-status.is-sent {
+    color: #17653a;
+    font-weight: 500;
+}
+
+.wa-status-text small {
+    display: block;
+    color: #888;
+    font-size: 10.5px;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+/* Tombol aksi: semua setinggi 32px dan sejajar (link maupun tombol). */
+.admin-table-actions {
+    align-items: center;
+    flex-wrap: nowrap;
+}
+
+.admin-table-actions form {
+    display: flex;
+}
+
+.admin-table-actions .admin-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 8px;
+    font: 500 12px/1 "Poppins", sans-serif;
+    white-space: nowrap;
+}
+
+.admin-table-actions .wa-send {
+    background: #e7f8ee;
+    color: #128c7e;
+    font-weight: 600;
+}
+
+.admin-table-actions .wa-send:hover {
+    background: #c9efd9;
+}
+
+.admin-table-actions .wa-send:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.wa-muted {
+    color: #aaa;
+    font-size: 12px;
+}
+
+/* ---------- Dashboard ---------- */
+.wa-dashboard {
+    margin-top: 16px;
+    padding: 20px;
+}
+
+.wa-dashboard-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 12px;
+}
+
+.wa-dashboard-percent {
+    color: #128c7e;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.wa-dashboard-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.wa-dashboard-links a {
+    color: #a17d4d;
+    text-decoration: none;
+}
+
+/* ---------- Template WA ---------- */
+.wa-template-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+}
+
+.wa-template-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+}
+
+.wa-template-card h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.wa-bubble {
+    max-height: 260px;
+    margin: 0;
+    padding: 12px 14px;
+    overflow: auto;
+    border-radius: 12px;
+    background: #f4f1ec;
+    color: #333;
+    font: 12.5px/1.55 "Poppins", sans-serif;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.wa-editor {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+    gap: 20px;
+    align-items: start;
+}
+
+.wa-editor-form {
+    max-width: none;
+}
+
+.wa-body {
+    min-height: 380px;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.wa-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.wa-chip {
+    min-height: 32px;
+    padding: 5px 11px;
+    border: 1px dashed #c8a97e;
+    border-radius: 99px;
+    background: #fffaf3;
+    color: #a17d4d;
+    font: 500 12px "Poppins", sans-serif;
+    cursor: pointer;
+}
+
+.wa-chip:hover {
+    background: #f7ecdc;
+}
+
+.wa-preview {
+    position: sticky;
+    top: 20px;
+}
+
+.wa-preview-screen {
+    padding: 16px 12px;
+    border-radius: 18px;
+    background: #efeae2;
+}
+
+.wa-bubble-out {
+    max-height: 70vh;
+    margin-left: 18px;
+    border-radius: 12px 0 12px 12px;
+    background: #d9fdd3;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- Layar kecil ---------- */
+@media (max-width: 900px) {
+    .wa-controls {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .wa-control-queue {
+        grid-column: 1 / -1;
+    }
+
+    .wa-editor {
+        grid-template-columns: 1fr;
+    }
+
+    .wa-preview {
+        position: static;
+    }
+}
+
+@media (max-width: 560px) {
+    .wa-controls {
+        grid-template-columns: 1fr;
+    }
+
+    .wa-control-queue {
+        grid-column: auto;
+    }
+
+    .wa-panel-head,
+    .wa-progress-text {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+    }
+
+    .wa-search {
+        flex-basis: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wa-filter.is-loading .wa-search-spinner {
+        animation: none;
+    }
+
+    .wa-progress-bar span {
+        transition: none;
+    }
+}
+
+/* =========================================================
+   KELOLA UCAPAN
+========================================================= */
+.wish-toolbar button,
+.wish-item button {
+    margin: 0;
+}
+
+.wish-bulk {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.wish-check-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #666;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.wish-check-all input,
+.wish-select {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: #b0283a;
+    cursor: pointer;
+}
+
+.wish-bulk-btn {
+    height: 38px;
+    padding: 0 14px;
+}
+
+.wish-bulk-btn:disabled {
+    background: #e6e1da;
+    color: #9a948c;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.wish-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.wish-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 14px;
+    padding: 16px 18px;
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.wish-item.is-removing {
+    opacity: 0;
+    transform: translateX(16px);
+}
+
+.wish-select {
+    margin-top: 2px;
+}
+
+.wish-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    color: #999;
+    font-size: 12px;
+}
+
+.wish-meta strong {
+    color: #333;
+    font-size: 14px;
+}
+
+.wish-meta .admin-code {
+    padding: 2px 6px;
+    font-size: 11px;
+}
+
+.wish-text {
+    margin: 6px 0 0;
+    color: #444;
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-line;
+    word-break: break-word;
+}
+
+.wish-delete-form {
+    display: flex;
+}
+
+.wish-delete {
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 8px;
+    font: 500 12px/1 "Poppins", sans-serif;
+    cursor: pointer;
+}
+
+#wishResults {
+    transition: opacity 0.15s;
+}
+
+#wishResults.is-loading {
+    opacity: 0.55;
+}
+
+@media (max-width: 560px) {
+    .wish-item {
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .wish-delete-form {
+        grid-column: 2;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wish-item {
+        transition: none;
+    }
+}
+
+/* =========================================================
+   HEADER ADMIN & TOMBOL ADMIN
+   Aturan lama `button { margin-top: 15px }` membuat tombol Logout turun
+   dan header lebih tinggi; semua tombol admin dikembalikan sejajar.
+========================================================= */
+.admin-page .admin-btn,
+.admin-page .admin-action,
+.admin-header button {
+    margin: 0;
+}
+
+.admin-header-inner form {
+    display: flex;
+    align-items: center;
+    margin: 0;
+}
+
+.admin-logout {
+    display: inline-flex;
+    align-items: center;
+    height: 38px;
+    padding: 0 16px;
+    font-size: 13px;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+    /* Logout tetap di kanan sejajar logo saat menu turun ke baris bawah */
+    .admin-header-inner form {
+        margin-left: auto;
+    }
+}
+
+/* =========================================================
+   CHECK-IN MANUAL
+========================================================= */
+.mc-search-card {
+    padding: 18px;
+    margin-bottom: 16px;
+}
+
+.mc-search {
+    position: relative;
+    display: flex;
+    gap: 10px;
+}
+
+.mc-search .admin-input {
+    height: 50px;
+    padding: 0 42px;
+    font-size: 15px;
+}
+
+.mc-search .wa-search-icon {
+    left: 15px;
+}
+
+.mc-search .wa-search-spinner {
+    right: 15px;
+}
+
+.mc-search.is-loading .wa-search-spinner {
+    opacity: 1;
+    animation: wa-spin 0.7s linear infinite;
+}
+
+.mc-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 14px;
+}
+
+.mc-results > .admin-empty,
+.mc-hint {
+    grid-column: 1 / -1;
+}
+
+.mc-hint {
+    margin: 4px 2px;
+    color: #999;
+    font-size: 13px;
+}
+
+.mc-guest {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+    transition: box-shadow 0.3s;
+}
+
+.mc-guest.is-just-arrived {
+    box-shadow: 0 0 0 3px #75b798, 0 8px 25px rgba(0, 0, 0, 0.05);
+}
+
+.mc-guest h3 {
+    margin: 0;
+    color: #333;
+    font-size: 17px;
+}
+
+.mc-info {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    font-size: 13px;
+}
+
+.mc-info div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.mc-info dt {
+    color: #999;
+}
+
+.mc-info dd {
+    margin: 0;
+    color: #444;
+    font-weight: 500;
+}
+
+.mc-checkin {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.mc-checkin form {
+    display: flex;
+}
+
+.mc-status {
+    padding: 10px;
+    border-radius: 10px;
+    background: #fff4d9;
+    color: #89691f;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.mc-status.is-arrived {
+    background: #eaf6ef;
+    color: #17653a;
+}
+
+.mc-checkin-btn {
+    width: 100%;
+    height: 46px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.mc-checkin-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+}
+
+.mc-toast {
+    position: sticky;
+    top: 12px;
+    z-index: 5;
+    margin-bottom: 14px;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.mc-toast.is-ok {
+    background: #eaf6ef;
+    color: #17653a;
+}
+
+.mc-toast.is-error {
+    background: #fbe9eb;
+    color: #982d37;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mc-search.is-loading .wa-search-spinner {
+        animation: none;
+    }
+}
+
+/* =========================================================
+   EDIT TAMU
+========================================================= */
+.guest-edit {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+    gap: 20px;
+    align-items: start;
+}
+
+.guest-edit .admin-form-card {
+    max-width: none;
+}
+
+.guest-edit-count {
+    max-width: 140px;
+}
+
+.guest-edit-info {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+}
+
+.guest-edit-info h3 {
+    margin: 0;
+    color: #333;
+    font-size: 15px;
+}
+
+.guest-edit-info .mc-info div {
+    align-items: center;
+}
+
+.guest-edit-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.guest-edit-links .admin-action {
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
+    padding: 0 12px;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+@media (max-width: 760px) {
+    .guest-edit {
+        grid-template-columns: 1fr;
+    }
+}

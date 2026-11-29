@@ -34,9 +34,12 @@ class DashboardController extends Controller
             'arrived'
         )->sum('invitation_count');
 
+        $waSent = Guest::whereNotNull('wa_sent_at')->count();
+
         return view(
             'admin.dashboard',
             compact(
+                'waSent',
                 'totalGuests',
                 'confirmed',
                 'declined',

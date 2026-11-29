@@ -51,6 +51,14 @@ class CheckinController extends Controller
     public function confirm(Request $request, Guest $guest)
     {
         if ($guest->checkin_status === 'arrived') {
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'arrived' => true,
+                    'message' => $guest->name . ' sudah melakukan check-in.',
+                ], 409);
+            }
+
             return back()->with(
                 'error',
                 'Tamu ini sudah melakukan check-in.'
@@ -66,6 +74,14 @@ class CheckinController extends Controller
         $guest->update([
             'checkin_status' => 'arrived',
         ]);
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'arrived' => true,
+                'message' => 'Check-in berhasil untuk ' . $guest->name,
+            ]);
+        }
 
         return back()->with(
             'success',
@@ -90,12 +106,28 @@ class CheckinController extends Controller
 
         $search = trim($request->search);
 
+        // Cari di nama, no HP, atau kode undangan.
         $guests = Guest::query()
             ->where('name', 'like', '%' . $search . '%')
             ->orWhere('phone', 'like', '%' . $search . '%')
+            ->orWhere('unique_code', 'like', '%' . $search . '%')
             ->orderBy('name')
             ->limit(20)
             ->get();
+
+        // Live search (AJAX) memakai JSON; tanpa JavaScript tetap tampil sebagai halaman.
+        if ($request->expectsJson()) {
+            return response()->json([
+                'guests' => $guests->map(fn (Guest $guest) => [
+                    'name' => $guest->name,
+                    'phone' => $guest->phone,
+                    'invitation_count' => $guest->invitation_count,
+                    'code' => $guest->short_code,
+                    'arrived' => $guest->checkin_status === 'arrived',
+                    'confirm_url' => route('admin.checkin.confirm', $guest),
+                ])->values(),
+            ]);
+        }
 
         return view(
             'admin.checkin.manual',

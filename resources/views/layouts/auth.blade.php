@@ -12,6 +12,7 @@
     <title>
         @yield('title', 'Sasqia & Rian')
     </title>
+    @include('partials.favicon')
 
     <link
         rel="stylesheet"

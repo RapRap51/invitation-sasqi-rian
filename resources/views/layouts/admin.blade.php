@@ -12,10 +12,16 @@
     <title>
         @yield('title', 'Admin - Sasqia & Rian')
     </title>
+    @include('partials.favicon')
 
     <link
         rel="stylesheet"
-        href="{{ asset('css/wedding.css') }}"
+        href="{{ asset('css/wedding.css') }}?v={{ @filemtime(public_path('css/wedding.css')) }}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ asset('css/admin-panel.css') }}?v={{ @filemtime(public_path('css/admin-panel.css')) }}"
     >
 
     <link
@@ -62,6 +68,22 @@
                 >
                     Tamu
                 </a>
+
+                @if (auth()->user()?->role === 'admin')
+                    <a
+                        href="{{ route('admin.wa-templates.index') }}"
+                        class="admin-nav-link"
+                    >
+                        Template WA
+                    </a>
+
+                    <a
+                        href="{{ route('admin.wishes.index') }}"
+                        class="admin-nav-link"
+                    >
+                        Ucapan
+                    </a>
+                @endif
 
                 <a
                     href="{{ route('admin.checkin.scanner') }}"

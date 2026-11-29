@@ -10,6 +10,8 @@ use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\QrCodeController;
 use App\Http\Controllers\RsvpController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\WaTemplateController;
+use App\Http\Controllers\WishModerationController;
 use App\Http\Controllers\WishController;
 
 
@@ -160,6 +162,44 @@ Route::middleware(['admin'])->group(function () {
         GuestController::class,
         'index'
     ])->name('admin.guests.index');
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Kirim WhatsApp: tandai terkirim + template pesan
+    |--------------------------------------------------------------------------
+    */
+
+    Route::post('/admin/tamu/{guest}/wa', [
+        GuestController::class,
+        'markWa'
+    ])->name('admin.guests.wa');
+
+    /*
+    |--------------------------------------------------------------------------
+    | Kelola Ucapan (hapus ucapan yang tidak pantas)
+    |--------------------------------------------------------------------------
+    */
+
+    Route::get('/admin/ucapan', [
+        WishModerationController::class,
+        'index'
+    ])->name('admin.wishes.index');
+
+    Route::post('/admin/ucapan/hapus', [
+        WishModerationController::class,
+        'bulkDestroy'
+    ])->name('admin.wishes.bulk-destroy');
+
+    Route::delete('/admin/ucapan/{wish}', [
+        WishModerationController::class,
+        'destroy'
+    ])->name('admin.wishes.destroy');
+
+    Route::resource('/admin/template-wa', WaTemplateController::class)
+        ->except(['show'])
+        ->parameters(['template-wa' => 'waTemplate'])
+        ->names('admin.wa-templates');
 
 
     /*

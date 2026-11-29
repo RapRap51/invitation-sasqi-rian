@@ -39,6 +39,12 @@ class Guest extends Model
         'qr_token',
         'rsvp_status',
         'checkin_status',
+        'wa_sent_at',
+        'wa_sent_as',
+    ];
+
+    protected $casts = [
+        'wa_sent_at' => 'datetime',
     ];
 
     public function rsvp(): HasOne
