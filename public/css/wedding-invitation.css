@@ -32,6 +32,8 @@ body.wedding-site {
     font-family: var(--sans);
     overflow-x: hidden;
     font-weight: 300;
+    /* Teks sedikit lebih besar agar nyaman dibaca tamu yang lebih sepuh. */
+    font-size: 17px;
 }
 .wedding-site button,
 .wedding-site input,
@@ -67,7 +69,7 @@ body.wedding-site {
 .eyebrow {
     margin: 0 0 15px;
     color: var(--wine);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.25em;
 }
@@ -198,7 +200,7 @@ body.wedding-site {
 }
 .cover-top .eyebrow {
     margin-bottom: 4px;
-    font-size: 9px;
+    font-size: 11px;
 }
 .cover-title {
     margin: 0;
@@ -211,7 +213,7 @@ body.wedding-site {
 .cover-date {
     margin: 6px 0 0;
     letter-spacing: 0.25em;
-    font-size: 10px;
+    font-size: 12px;
     color: var(--ink-soft);
 }
 .envelope-hotspot {
@@ -255,7 +257,7 @@ body.wedding-site {
     white-space: nowrap;
     background: rgba(78, 38, 59, 0.72);
     color: #fff;
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0.08em;
 }
 .guest-greeting {
@@ -267,10 +269,10 @@ body.wedding-site {
     font-family: var(--serif);
 }
 .guest-greeting > span {
-    font-size: 14px;
+    font-size: 16px;
 }
 .guest-greeting strong {
-    font-size: 22px;
+    font-size: 23px;
     color: var(--ink);
     font-weight: 600;
     line-height: 1.15;
@@ -278,7 +280,7 @@ body.wedding-site {
 .guest-greeting small {
     max-width: 330px;
     margin: auto;
-    font: 11px/1.6 var(--sans);
+    font: 13px/1.6 var(--sans);
 }
 .guest-quota {
     opacity: 0.8;
@@ -294,7 +296,7 @@ body.wedding-site {
     border: 1px solid transparent;
     text-decoration: none;
     cursor: pointer;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 500;
     letter-spacing: 0.03em;
     transition:
@@ -328,7 +330,7 @@ body.wedding-site {
 .cover-footnote {
     margin: 9px 0 0;
     color: #987d8a;
-    font: italic 12px var(--serif);
+    font: italic 14px var(--serif);
 }
 .invitation-cover.is-hidden {
     opacity: 0;
@@ -343,7 +345,7 @@ body.wedding-site {
         font-size: 38px;
     }
     .guest-greeting strong {
-        font-size: 19px;
+        font-size: 20px;
     }
     .guest-greeting {
         margin-bottom: 6px;
@@ -389,7 +391,7 @@ body.wedding-site {
     white-space: nowrap;
 }
 .brand-mark span {
-    font: 400 17px var(--script);
+    font: 400 19px var(--script);
 }
 .desktop-nav {
     display: flex;
@@ -398,7 +400,7 @@ body.wedding-site {
 }
 .desktop-nav a {
     text-decoration: none;
-    font-size: 11px;
+    font-size: 13px;
     color: var(--ink-soft);
     transition: color 0.2s;
 }
@@ -422,7 +424,7 @@ body.wedding-site {
     font-size: 17px;
 }
 .music-label {
-    font-size: 10px;
+    font-size: 12px;
 }
 .music-toggle.is-playing .music-note {
     animation: musicPulse 0.8s infinite alternate;
@@ -479,7 +481,7 @@ body.wedding-site {
     max-width: 340px;
     margin: 25px auto 15px;
     color: var(--ink-soft);
-    font: 17px/1.6 var(--serif);
+    font: 19px/1.6 var(--serif);
 }
 .ornament-divider {
     display: flex;
@@ -502,7 +504,7 @@ body.wedding-site {
 }
 .hero-date {
     letter-spacing: 0.24em;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 600;
     color: var(--wine);
 }
@@ -511,7 +513,7 @@ body.wedding-site {
     margin-top: 25px;
     color: var(--wine);
     text-decoration: none;
-    font-size: 11px;
+    font-size: 13px;
 }
 .text-link span {
     margin-left: 8px;
@@ -549,7 +551,7 @@ body.wedding-site {
     display: block;
     margin-top: 18px;
     text-align: center;
-    font: italic 17px var(--script);
+    font: italic 19px var(--script);
     color: var(--ink-soft);
 }
 .scroll-cue {
@@ -557,7 +559,7 @@ body.wedding-site {
     bottom: 32px;
     left: 50%;
     transform: translateX(-50%);
-    font-size: 8px;
+    font-size: 10px;
     letter-spacing: 0.24em;
     color: #9d7b8b;
     white-space: nowrap;
@@ -590,14 +592,14 @@ body.wedding-site {
 .quote-source {
     margin: 18px 0 0;
     color: var(--wine);
-    font-size: 11px;
+    font-size: 13px;
     letter-spacing: 0.1em;
 }
 .quote-note {
     max-width: 470px;
     margin: 20px auto 0;
     color: var(--ink-soft);
-    font: italic 16px/1.7 var(--serif);
+    font: italic 18px/1.7 var(--serif);
 }
 .section-heading {
     max-width: 650px;
@@ -619,7 +621,7 @@ body.wedding-site {
 .section-lead {
     margin: 13px auto 0;
     color: var(--ink-soft);
-    font: 16px/1.7 var(--serif);
+    font: 18px/1.7 var(--serif);
 }
 .couple-section {
     max-width: 1100px;
@@ -670,7 +672,7 @@ body.wedding-site {
 .person-label {
     margin: 0 0 8px;
     color: #a27a8d;
-    font-size: 9px;
+    font-size: 11px;
     letter-spacing: 0.23em;
     font-weight: 600;
 }
@@ -681,12 +683,12 @@ body.wedding-site {
 .person-role {
     margin: 7px 0 0;
     color: var(--ink-soft);
-    font: 15px var(--serif);
+    font: 17px var(--serif);
 }
 .person-flourish {
     margin-top: 12px;
     color: #b68aa1;
-    font-size: 22px;
+    font-size: 23px;
 }
 .couple-ampersand {
     color: #a8758e;
@@ -720,13 +722,13 @@ body.wedding-site {
 .countdown-item span {
     margin-top: 3px;
     color: var(--ink-soft);
-    font-size: 10px;
+    font-size: 12px;
 }
 .countdown-date {
     margin: 24px 0 0;
     letter-spacing: 0.2em;
     color: var(--wine);
-    font-size: 10px;
+    font-size: 12px;
 }
 .event-section {
     background: radial-gradient(
@@ -783,12 +785,12 @@ body.wedding-site {
 }
 .event-detail small {
     color: #a17c8d;
-    font-size: 9px;
+    font-size: 11px;
     letter-spacing: 0.15em;
 }
 .event-detail strong {
     color: var(--ink);
-    font: 600 18px var(--serif);
+    font: 600 20px var(--serif);
 }
 .event-card .button {
     margin-top: 10px;
@@ -797,7 +799,7 @@ body.wedding-site {
     max-width: 320px;
     margin: 24px auto 0;
     color: var(--ink-soft);
-    font: italic 15px/1.6 var(--serif);
+    font: italic 17px/1.6 var(--serif);
 }
 .gallery-section {
     max-width: 1120px;
@@ -839,7 +841,7 @@ body.wedding-site {
     padding: 5px 9px;
     background: rgba(255, 250, 247, 0.85);
     color: var(--wine);
-    font: 13px var(--serif);
+    font: 15px var(--serif);
 }
 .rsvp-section {
     background: linear-gradient(
@@ -863,7 +865,7 @@ body.wedding-site {
 .form-card label {
     margin-top: 8px;
     color: var(--ink-soft);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
 }
 .form-card input,
@@ -877,7 +879,7 @@ body.wedding-site {
     outline: none;
     background: #fffaf8;
     color: var(--ink);
-    font-size: 13px;
+    font-size: 15px;
     transition:
         border 0.2s,
         box-shadow 0.2s;
@@ -903,14 +905,14 @@ body.wedding-site {
     width: 100%;
 }
 .form-submit span {
-    font-size: 17px;
+    font-size: 19px;
 }
 .notice {
     width: min(100%, 550px);
     margin: 0 auto 20px;
     padding: 14px 17px;
     border-radius: 8px;
-    font-size: 13px;
+    font-size: 15px;
 }
 .notice-success {
     background: #eaf2e8;
@@ -948,7 +950,7 @@ body.wedding-site {
 .guest-qr-section p,
 .guest-qr-section small {
     color: var(--ink-soft);
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.6;
 }
 .guest-qr-card {
@@ -996,7 +998,7 @@ body.wedding-site {
     border-radius: 50%;
     background: linear-gradient(140deg, #c7adcf, #a87996);
     color: white;
-    font: 22px var(--serif);
+    font: 23px var(--serif);
 }
 .wish-content {
     flex: 1;
@@ -1009,11 +1011,11 @@ body.wedding-site {
 }
 .wish-header h3 {
     margin: 0;
-    font: 600 18px var(--serif);
+    font: 600 20px var(--serif);
 }
 .wish-time {
     color: #a58b98;
-    font-size: 10px;
+    font-size: 12px;
 }
 .wish-heart {
     color: #b77e99;
@@ -1022,7 +1024,7 @@ body.wedding-site {
 .wish-message {
     margin: 9px 0 0;
     color: var(--ink-soft);
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1.7;
     white-space: pre-line;
     overflow-wrap: anywhere;
@@ -1041,10 +1043,10 @@ body.wedding-site {
 .wish-empty p {
     margin: 8px 0;
     font-family: var(--serif);
-    font-size: 20px;
+    font-size: 21px;
 }
 .wish-empty small {
-    font-size: 11px;
+    font-size: 13px;
 }
 .wish-pagination {
     text-align: center;
@@ -1067,7 +1069,7 @@ body.wedding-site {
     max-width: 520px;
     margin: 18px auto;
     color: var(--ink-soft);
-    font: 17px/1.7 var(--serif);
+    font: 19px/1.7 var(--serif);
 }
 .closing-sign {
     font: 54px var(--script) !important;
@@ -1079,13 +1081,13 @@ body.wedding-site {
 .closing-section > small {
     color: #9b7e8e;
     letter-spacing: 0.2em;
-    font-size: 10px;
+    font-size: 12px;
 }
 .site-footer {
     padding: 25px 15px 95px;
     text-align: center;
     color: #9a8290;
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0.08em;
 }
 .site-footer span {
@@ -1144,7 +1146,7 @@ body.wedding-site {
 .hero-wedding-of,
 .closing-wedding-of {
     margin: 0;
-    font: italic 500 18px var(--display);
+    font: italic 500 20px var(--display);
     color: var(--maroon);
 }
 .hero-wedding-of {
@@ -1164,7 +1166,7 @@ body.wedding-site {
     margin: 0 auto 10px;
     max-width: 320px;
     color: var(--ink-soft);
-    font: 14px/1.6 var(--sans);
+    font: 16px/1.6 var(--sans);
 }
 /* Section berlatar adegan ilustrasi */
 .scene-section {
@@ -1224,13 +1226,13 @@ body.wedding-site {
     max-width: 440px;
     margin: 16px auto 0;
     color: var(--ink-soft);
-    font: 13px/1.7 var(--sans);
+    font: 15px/1.7 var(--sans);
 }
 .quote-verse {
     max-width: 440px;
     margin: 0 auto;
     color: var(--ink-soft);
-    font: italic 15px/1.7 var(--serif);
+    font: italic 17px/1.7 var(--serif);
 }
 .event-section.scene-section {
     background: none;
@@ -1245,7 +1247,7 @@ body.wedding-site {
 .save-the-date {
     margin: 0 0 14px;
     color: var(--ink);
-    font: 600 13px var(--display);
+    font: 600 15px var(--display);
     letter-spacing: 0.12em;
     line-height: 1;
 }
@@ -1258,7 +1260,7 @@ body.wedding-site {
 }
 .event-detail em {
     color: var(--ink-soft);
-    font: italic 13px var(--serif);
+    font: italic 15px var(--serif);
 }
 .closing-photo {
     width: min(78%, 330px);
@@ -1410,7 +1412,7 @@ button,
     white-space: nowrap;
     background: rgba(78, 38, 59, 0.68);
     color: #fff;
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0.08em;
 }
 .pan-hint span {
@@ -1537,7 +1539,7 @@ button,
         font-size: clamp(75px, 18vw, 105px);
     }
     .hero-subtitle {
-        font-size: 16px;
+        font-size: 18px;
     }
     .scroll-cue {
         bottom: 28px;
@@ -1562,7 +1564,7 @@ button,
         width: min(100%, 210px);
     }
     .person-card h3 {
-        font-size: 22px;
+        font-size: 23px;
     }
     .countdown-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1573,7 +1575,7 @@ button,
         font-size: clamp(24px, 7vw, 34px);
     }
     .countdown-item span {
-        font-size: 9px;
+        font-size: 11px;
     }
     .event-card {
         border-radius: 125px 125px 10px 10px;
@@ -1583,7 +1585,7 @@ button,
         font-size: 25px;
     }
     .event-detail strong {
-        font-size: 16px;
+        font-size: 18px;
     }
     .gallery-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -1625,7 +1627,7 @@ button,
         line-height: 1.2;
     }
     .mobile-dock a small {
-        font-size: 8px;
+        font-size: 10px;
     }
     .site-footer {
         padding-bottom: 110px;
@@ -1640,7 +1642,7 @@ button,
         height: 210px;
     }
     .person-card h3 {
-        font-size: 19px;
+        font-size: 20px;
     }
     .gallery-item {
         height: 190px;
@@ -1815,7 +1817,7 @@ button,
     border-radius: 30px;
     background: rgba(78, 38, 59, 0.55);
     color: #fff;
-    font: 600 10px var(--sans);
+    font: 600 12px var(--sans);
     letter-spacing: 0.12em;
     text-transform: uppercase;
     opacity: 0;
@@ -1868,19 +1870,19 @@ button,
 .wedding-hashtag {
     margin: 10px 0 0;
     color: var(--maroon);
-    font: italic 500 16px var(--display);
+    font: italic 500 18px var(--display);
     letter-spacing: 0.04em;
 }
 .closing-section > p.wedding-hashtag {
     margin: 6px auto 14px;
     color: var(--maroon);
-    font: italic 500 18px var(--display);
+    font: italic 500 20px var(--display);
 }
 
 /* Footer */
 .site-footer {
     font-family: var(--serif);
-    font-size: 13px;
+    font-size: 15px;
     letter-spacing: 0.06em;
 }
 .site-footer strong {
@@ -1912,7 +1914,7 @@ button,
     border-radius: 30px;
     background: transparent;
     color: var(--ink-soft);
-    font: 600 11px var(--sans);
+    font: 600 13px var(--sans);
     letter-spacing: 0.08em;
     cursor: pointer;
     transition: background 0.2s ease, color 0.2s ease;
@@ -2099,7 +2101,7 @@ button,
 .gift-name {
     margin: 0 0 18px;
     color: var(--ink-soft);
-    font: italic 16px/1.5 var(--serif);
+    font: italic 18px/1.5 var(--serif);
 }
 .gift-copy {
     min-width: 220px;
